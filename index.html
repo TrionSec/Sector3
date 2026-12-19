@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEKTOR 3: Srdce Trionu – Stolní sci-fi hra &amp; 3D tisk</title>
+  <meta name="description" content="Webová prezentace, e-shop (Print &amp; Play + 3D tisk STL) a interaktivní Lodní deník pro rodinnou sci-fi stolní hru SEKTOR 3: Srdce Trionu." />
+  <meta property="og:title" content="SEKTOR 3: Srdce Trionu – Stolní sci-fi hra &amp; 3D tisk" />
+  <meta property="og:description" content="Zakázaná soustava ukrytá za mlhovinou. Vytiskni karty a 3D figurky doma, hoď houbičkou a odemkni tajemství tří frakcí." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <!-- TOP BAR (3-Zone Contract) -->
+  <header class="topbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">SEKTOR <span>3</span></a>
+      <nav class="nav-links" aria-label="Hlavní navigace">
+        <a href="#jak-se-hraje">Jak se hraje</a>
+        <a href="#frakce">Frakce</a>
+        <a href="#denik">Lodní deník</a>
+        <a href="#eshop">Edice &amp; 3D tisk</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="#eshop" class="btn btn-primary btn-nav">Získat hru</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Print &amp; Play <span aria-hidden="true">·</span> 3D tisk STL <span aria-hidden="true">·</span> Pro děti i dospělé</p>
+          <h1>SEKTOR 3<br /><span>Srdce Trionu</span></h1>
+          <p class="lead">
+            Zakázaná soustava ukrytá za mlhovinou. Staré hvězdné mapy tvrdí, že uvnitř leží legendární poklad.
+            Vytiskni karty a figurky doma, hoď houbičkou a odemkni tajemství tří vyvážených frakcí.
+          </p>
+          <div class="hero-actions">
+            <a href="#denik" class="btn btn-primary">Otevřít Lodní deník</a>
+            <a href="#jak-se-hraje" class="btn btn-ghost">Prohlédnout pravidla</a>
+          </div>
+        </div>
+
+        <figure class="hero-media">
+          <img
+            id="hero-img"
+            src="img/hero-tabletop.webp"
+            alt="Rodinná sci-fi stolní hra SEKTOR 3: Srdce Trionu rozložená na stole s 3D tištěnými figurkami Federace, Úlu a Strážců, kartami a žlutou houbičkou"
+            referrerpolicy="no-referrer"
+          />
+          <figcaption class="hero-caption">
+            <span>Domácí Print &amp; Play a PLA 3D tisk</span>
+            <span aria-hidden="true">·</span>
+            <span>3 frakce na jednom stole</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- 4-COLUMN FULL-WIDTH SPEC STRIP -->
+      <div class="spec-strip" aria-label="Hlavní parametry hry">
+        <div class="spec-item">
+          <strong class="mono-num">3 frakce</strong>
+          <span>30 vyvážených jednotek na stole</span>
+        </div>
+        <div class="spec-item">
+          <strong class="mono-num">Lehací 2HP systém</strong>
+          <span>Figurka si po 1. zásahu jednoduše lehne</span>
+        </div>
+        <div class="spec-item">
+          <strong class="mono-num">Hod houbičkou</strong>
+          <span>Plošné útoky měřené dětskou dlaní</span>
+        </div>
+        <div class="spec-item">
+          <strong class="mono-num">13 STL modelů</strong>
+          <span>Odolná geometrie pro domácí FDM tisk</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- JAK SE HRAJE (INTERAKTIVNÍ UKÁZKY MECHANIK) -->
+    <section id="jak-se-hraje" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Navrženo pro děti i rodiče</p>
+          <h2>Tři chytré mechaniky bez žetonů a dohadů</h2>
+        </div>
+        <p class="section-sub">
+          Pravidla vysvětlíš za tři minuty. Žádné tabulky, žádné ztracené žetony zranění – akce se odehrává přímo rukama na stole.
+        </p>
+      </div>
+
+      <div class="mechanics-grid">
+        <!-- 01: Lehání 2HP -->
+        <article class="mechanic-card">
+          <div class="mechanic-meta">01. Zranění bez žetonů</div>
+          <h3>Lehání 2HP jednotek</h3>
+          <p class="muted">
+            Když 2HP jednotka (např. Tank, Hydra nebo Čepelář) dostane první zásah, jednoduše ji položíš na bok. Každý u stolu na první pohled vidí, kdo je zraněný.
+          </p>
+          <div class="demo-stage laydown-stage" id="laydown-stage" data-state="standing">
+            <svg viewBox="0 0 220 110" class="demo-svg" aria-hidden="true">
+              <line x1="20" y1="92" x2="200" y2="92" stroke="rgba(148,163,184,0.28)" stroke-width="1.5" />
+              <g class="mini-figure">
+                <ellipse cx="110" cy="90" rx="28" ry="6" fill="rgba(56,189,248,0.18)" stroke="var(--accent)" stroke-width="1.5" />
+                <rect x="92" y="56" width="36" height="30" rx="6" fill="#17233a" stroke="var(--accent)" stroke-width="2" />
+                <rect x="98" y="42" width="24" height="16" rx="4" fill="#1e2f4d" stroke="var(--accent)" stroke-width="1.8" />
+                <line x1="122" y1="49" x2="148" y2="49" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" />
+              </g>
+            </svg>
+            <div class="demo-footer">
+              <span class="mono-num demo-status" id="laydown-status">2 / 2 HP · Figurka stojí</span>
+              <button type="button" id="btn-toggle-laydown" class="btn btn-small btn-ghost">Simulovat zásah</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02: Hod houbičkou + dětská dlaň -->
+        <article class="mechanic-card">
+          <div class="mechanic-meta">02. Fyzický prvek na stole</div>
+          <h3>Hod houbičkou + dětská dlaň</h3>
+          <p class="muted">
+            Plošné útoky (Bouře, Atomovka, Orbitální paprsek) nevyhodnocuješ pravítkem. Hodíš měkkou houbičkou na bojiště a změříš dosah dětskou dlaní.
+          </p>
+          <div class="demo-stage sponge-stage">
+            <svg viewBox="0 0 240 110" class="demo-svg" id="sponge-svg" aria-label="Ukázka dopadu houbičky a dosahu výbuchu">
+              <rect x="12" y="10" width="216" height="90" rx="8" fill="rgba(6,10,20,0.65)" stroke="rgba(148,163,184,0.18)" />
+              <!-- Mini targets -->
+              <circle class="sponge-unit" data-x="62" data-y="42" cx="62" cy="42" r="6" fill="#38bdf8" />
+              <circle class="sponge-unit" data-x="116" data-y="68" cx="116" cy="68" r="6" fill="#c084fc" />
+              <circle class="sponge-unit" data-x="168" data-y="44" cx="168" cy="44" r="6" fill="#fbbf24" />
+              <circle class="sponge-unit" data-x="184" data-y="74" cx="184" cy="74" r="6" fill="#c084fc" />
+              <!-- Blast radius & Sponge -->
+              <g id="sponge-impact" transform="translate(116, 56)">
+                <circle r="34" fill="rgba(251,191,36,0.12)" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4 3" />
+                <rect x="-8" y="-8" width="16" height="16" rx="3" fill="#facc15" stroke="#854d0e" stroke-width="1.5" />
+              </g>
+            </svg>
+            <div class="demo-footer">
+              <span class="mono-num demo-status" id="sponge-status">Zasaženo v dosahu dlaně: 1</span>
+              <button type="button" id="btn-toss-sponge" class="btn btn-small btn-ghost">Hodit houbičkou</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03: Speciální balíček 11 + 5 -->
+        <article class="mechanic-card">
+          <div class="mechanic-meta">03. Napětí každé kolo</div>
+          <h3>Speciální balíček 11 + 5</h3>
+          <p class="muted">
+            Balíček skrývá 11 akčních karet (včetně hrdiny Vorana, Podzemního červa či Naleziště krystalů) a 5 prázdných karet Klidného kola.
+          </p>
+          <div class="demo-stage deck-stage">
+            <div class="drawn-card" id="drawn-card">
+              <div class="drawn-type" id="drawn-card-type">Ukázka balíčku · 16 karet</div>
+              <strong id="drawn-card-name">Hrdina Voran</strong>
+              <p id="drawn-card-effect">Legendární hledač artefaktů vstoupí do hry a okamžitě posílí útok tvé vybrané jednotky.</p>
+            </div>
+            <div class="demo-footer">
+              <span class="mono-num demo-status" id="deck-counter">11 akcí · 5 klidných kol</span>
+              <button type="button" id="btn-draw-card" class="btn btn-small btn-ghost">Dobrat kartu</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FRAKCE -->
+    <section id="frakce" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Tři asymetrické armády</p>
+          <h2>Vyber si svou frakci</h2>
+        </div>
+        <div class="faction-tabs" role="tablist" aria-label="Výběr frakce">
+          <button type="button" role="tab" class="tab active" data-faction="fed" aria-selected="true">Federace</button>
+          <button type="button" role="tab" class="tab" data-faction="ul" aria-selected="false">Úl</button>
+          <button type="button" role="tab" class="tab" data-faction="str" aria-selected="false">Strážci</button>
+        </div>
+      </div>
+
+      <div class="faction-showcase">
+        <div class="faction-overview">
+          <div class="faction-banner-wrap">
+            <img id="faction-banner" src="img/faction-fed.webp" alt="Náhled 3D miniatur frakce Federace" referrerpolicy="no-referrer" />
+          </div>
+          <div class="faction-info">
+            <p id="faction-sub" class="faction-stats mono-num"></p>
+            <h3 id="faction-title"></h3>
+            <p id="faction-lore" class="faction-lore"></p>
+            <div class="faction-balance-note">
+              <span>Originální design</span>
+              <span aria-hidden="true">·</span>
+              <span>Vyváženo pro přímé duely i hru tří hráčů</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="unit-grid" class="unit-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- LODNÍ DENÍK -->
+    <section id="denik" class="section container">
+      <div class="logbook-panel">
+        <div class="panel-head">
+          <div>
+            <p class="section-kicker">Digitální kampaň bez registrace</p>
+            <h2>Lodní deník: Hledání Srdce Trionu</h2>
+            <p class="section-sub">
+              Zapiš výsledek bitvy ze stolu. Vítěz získá souřadnici na hvězdné mapě (cíl: 5/5), poražený odemkne tajnou kapitolu mytologie.
+            </p>
+          </div>
+
+          <div class="code-box">
+            <div class="code-head-row">
+              <label for="captain-code">Kapitánský kód (přenos mezi zařízeními)</label>
+              <button type="button" id="btn-toggle-sound" class="btn-link" aria-pressed="true">Zvuk: Zap</button>
+            </div>
+            <div class="code-row">
+              <input id="captain-code" type="text" value="S3-F00-U00-S00" aria-label="Kapitánský kód" spellcheck="false" autocomplete="off" />
+              <button type="button" id="btn-load-code" class="btn btn-small btn-ghost">Načíst</button>
+              <button type="button" id="btn-copy-code" class="btn btn-small btn-ghost">Kopírovat</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- INLINE STATUS FEEDBACK (místo window.alert) -->
+        <div id="logbook-notice" class="notice hidden" role="status" aria-live="polite"></div>
+
+        <!-- HVĚZDNÁ MAPA -->
+        <div class="starmap-wrap">
+          <div class="starmap-header">
+            <span class="starmap-label">Hvězdná mapa Sektoru 3</span>
+            <span class="starmap-hint">Kliknutím na rozsvícenou souřadnici zobrazíš kapitolu</span>
+          </div>
+          <svg id="starmap" viewBox="0 0 840 245" class="starmap" role="img" aria-label="Hvězdná mapa Sektoru 3 se souřadnicemi tří frakcí"></svg>
+        </div>
+
+        <!-- ZÁPIS BITVY -->
+        <div class="battle-form">
+          <div class="field">
+            <label for="winner-select">Kdo vyhrál bitvu?</label>
+            <select id="winner-select">
+              <option value="fed">Federace (Modrá)</option>
+              <option value="ul">Úl (Fialová)</option>
+              <option value="str">Strážci (Zlatá)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="loser-select">Kdo prohrál (odemyká tajemství)?</label>
+            <select id="loser-select">
+              <option value="ul">Úl (Fialová)</option>
+              <option value="str">Strážci (Zlatá)</option>
+              <option value="fed">Federace (Modrá)</option>
+            </select>
+          </div>
+          <div class="battle-actions">
+            <button type="button" id="btn-record-battle" class="btn btn-primary">Zapsat bitvu a odemknout příběh</button>
+            <button type="button" id="btn-undo-battle" class="btn btn-ghost btn-small" disabled>Vzít zpět</button>
+            <button type="button" id="btn-reset-campaign" class="btn btn-ghost btn-small">Nová kampaň</button>
+          </div>
+        </div>
+
+        <!-- NOVĚ ODEMČENÝ ZÁZNAM (SPOTLIGHT PO BITVĚ) -->
+        <div id="latest-unlock" class="latest-unlock hidden" aria-live="polite"></div>
+
+        <!-- FILTR A VÝPIS ODEMČENÝCH KAPITOL -->
+        <div class="chronicle-bar">
+          <h3>Odemčené záznamy kroniky <span id="chronicle-count" class="mono-num muted"></span></h3>
+          <div class="filter-bar" role="group" aria-label="Filtr záznamů kroniky">
+            <button type="button" class="filter-btn active" data-filter="all">Vše</button>
+            <button type="button" class="filter-btn" data-filter="fed">Federace</button>
+            <button type="button" class="filter-btn" data-filter="ul">Úl</button>
+            <button type="button" class="filter-btn" data-filter="str">Strážci</button>
+            <button type="button" class="filter-btn" data-filter="myth">Jen tajemství</button>
+          </div>
+        </div>
+
+        <div id="story-feed" class="story-feed"></div>
+      </div>
+    </section>
+
+    <!-- E-SHOP -->
+    <section id="eshop" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Print &amp; Play + 3D tisk STL</p>
+          <h2>Edice ke stažení &amp; 3D tisk</h2>
+        </div>
+        <p class="section-sub">
+          Vytiskni si kompletní hru doma na běžné A4 tiskárně a 3D tiskárně. Okamžité stažení po zakoupení.
+        </p>
+      </div>
+
+      <!-- COLLECTOR PREVIEW BANNER -->
+      <div class="bundle-spotlight">
+        <div class="bundle-media">
+          <img
+            id="collector-img"
+            src="img/collector-bundle.webp"
+            alt="Ukázka Sběratelské sady SEKTOR 3: obalené karty, 3D tištěné krystaly, Podzemní červ, 3D šablona výbuchu se žlutou houbičkou a krabička na karty"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+        <div class="bundle-copy">
+          <p class="section-kicker">Co dostaneš ve Sběratelské sadě</p>
+          <h3>Karty na A4, 13 figurek, 3D terény i šablona výbuchu</h3>
+          <p class="muted">
+            Všechny modely jsou otestované na běžných domácích FDM tiskárnách bez nutnosti složitých podpěr.
+            Tiskové archy karet jsou připravené v rozložení 3×3 na A4 včetně grafiky rubu pro snadné vložení do standardních obalů (63,5 × 88 mm).
+          </p>
+          <div class="bundle-specs mono-num">
+            <span>Rozměr karet 63,5 × 88 mm</span>
+            <span aria-hidden="true">·</span>
+            <span>Optimalizováno pro PLA / FDM</span>
+            <span aria-hidden="true">·</span>
+            <span>Česká pravidla na 1 list</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="price-card">
+          <div class="card-kicker">Digitální balíček</div>
+          <h3>Základní sada</h3>
+          <div class="price mono-num" id="price-basic">200 Kč</div>
+          <ul>
+            <li>Tiskové PDF archy všech karet (3×3 na A4) včetně rubu</li>
+            <li>Jednostránková pravidla pro děti i rodiče</li>
+            <li>13 originálních STL modelů všech základních jednotek</li>
+            <li>Plný přístup ke kampani v Lodním deníku</li>
+          </ul>
+          <a id="link-basic" href="#simpleshop-zaklad" class="btn btn-ghost full">Koupit Základní sadu</a>
+        </article>
+
+        <article class="price-card featured">
+          <div class="card-kicker">Nejoblíbenější volba</div>
+          <h3>Sběratelská sada</h3>
+          <div class="price mono-num" id="price-collector">400 Kč</div>
+          <ul>
+            <li>Vše ze Základní sady (PDF + 13 STL jednotek)</li>
+            <li><strong>3D modely speciálních karet</strong> (Barák, Červ, Voranův artefakt, EMP věž, Krystaly)</li>
+            <li><strong>3D šablona výbuchu</strong> (přesný dosah dlaně + výřez pro houbičku)</li>
+            <li>3D krabička na karty v obalech (63,5 × 88 mm)</li>
+          </ul>
+          <a id="link-collector" href="#simpleshop-sberatelska" class="btn btn-primary full">Koupit Sběratelskou sadu</a>
+        </article>
+
+        <article class="price-card">
+          <div class="card-kicker">Připravujeme</div>
+          <h3>Fyzická 3D tištěná edice</h3>
+          <div class="price mono-num">Na poptávku</div>
+          <ul>
+            <li>Nemáš doma 3D tiskárnu? Vytiskneme celou sadu za tebe</li>
+            <li>Barevně rozlišené PLA figurky všech 3 frakcí</li>
+            <li>Zalaminované nebo obalené karty připravené na stůl</li>
+            <li>Nezávazná rezervace – ozveme se, jakmile otevřeme tisk</li>
+          </ul>
+          <button type="button" id="btn-open-preorder" class="btn btn-ghost full">Mám zájem (Hlídací pes)</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL PRO POPTÁVKU 3D TISKU -->
+  <div id="preorder-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button type="button" id="btn-close-modal" class="close-x" aria-label="Zavřít okno">&times;</button>
+      <p class="section-kicker">Nezávazná rezervace</p>
+      <h3 id="modal-title">Zájem o fyzickou 3D tištěnou edici</h3>
+      <p class="muted">Nech nám e-mail. Jakmile spustíme výrobu fyzických krabic, dáme ti vědět jako prvnímu.</p>
+      <form id="preorder-form" method="POST" novalidate>
+        <div class="field">
+          <label for="preorder-email">Tvůj e-mail</label>
+          <input id="preorder-email" type="email" name="email" placeholder="tvuj@email.cz" required />
+        </div>
+        <div class="field">
+          <label for="preorder-note">Která frakce tě láká nejvíc? (volitelné)</label>
+          <input id="preorder-note" type="text" name="note" placeholder="Např. Federace, Úl nebo Strážci" />
+        </div>
+        <div id="preorder-feedback" class="notice hidden" role="status"></div>
+        <button type="submit" id="btn-submit-preorder" class="btn btn-primary full">Odeslat nezávazný zájem</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer container">
+    <div class="footer-inner">
+      <a href="#top" class="brand">SEKTOR <span>3</span></a>
+      <nav class="footer-links" aria-label="Patičková navigace">
+        <a href="#jak-se-hraje">Jak se hraje</a>
+        <a href="#frakce">Frakce</a>
+        <a href="#denik">Lodní deník</a>
+        <a href="#eshop">Edice &amp; 3D tisk</a>
+      </nav>
+      <p class="footer-copy">&copy; 2026 SEKTOR 3: Srdce Trionu · Originální česká stolní hra</p>
+    </div>
+  </footer>
+
+  <script src="./config.js"></script>
+  <script src="./story.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

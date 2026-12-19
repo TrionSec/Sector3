@@ -1,0 +1,6 @@
+{
+  "name": "SEKTOR 3: Srdce Trionu",
+  "description": "Webová prezentace, e-shop (Print & Play + 3D tisk STL) a interaktivní Lodní deník pro rodinnou sci-fi stolní hru SEKTOR 3: Srdce Trionu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

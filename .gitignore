@@ -1,0 +1,21 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Bezpečnostní pravidlo: Nikdy neukládat tiskové PDF archy ani 3D STL modely do veřejného repozitáře
+*.stl
+*.STL
+*.pdf
+*.PDF
+*.3mf
+*.3MF
+*.obj
+*.OBJ
+print-files/
+src/assets/images/
+
