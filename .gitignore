@@ -18,4 +18,6 @@ coverage/
 *.OBJ
 print-files/
 src/assets/images/
+public/assets/aistudio/
+
 

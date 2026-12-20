@@ -337,6 +337,69 @@ h1, h2, h3, h4 {
   font-size: 0.96rem;
 }
 
+/* --- PRINCIP KOLA (TURN FLOW) --- */
+.turn-flow {
+  margin-bottom: 32px;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.turn-flow-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.turn-flow-head h3 {
+  font-size: 1.2rem;
+}
+
+.turn-flow-head span {
+  font-size: 0.88rem;
+}
+
+.turn-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.turn-step {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.step-num {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.turn-step h4 {
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.turn-step p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.62;
+}
+
+.turn-step strong {
+  color: #f1f5f9;
+  font-weight: 600;
+}
+
 /* --- MECHANICS --- */
 .mechanics-grid {
   display: grid;
@@ -1133,6 +1196,7 @@ h1, h2, h3, h4 {
   .hero-grid,
   .faction-overview,
   .bundle-spotlight,
+  .turn-steps,
   .mechanics-grid,
   .pricing-grid {
     grid-template-columns: 1fr;
